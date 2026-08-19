@@ -9,7 +9,7 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: windows-latest
     timeout-minutes: 30
 
     steps:
@@ -26,7 +26,7 @@ jobs:
         run: npm ci
 
       - name: Install Chromium browser
-        run: npx playwright install --with-deps chromium
+        run: npx playwright install chromium
 
       - name: Run smoke tests
         run: npm run test:smoke
@@ -36,6 +36,12 @@ jobs:
       - name: Run regression tests
         if: always()
         run: npm run test:regression
+        env:
+          AI_ENABLED: false
+
+      - name: Run AI tests
+        if: always()
+        run: npm run test:ai
         env:
           AI_ENABLED: false
 
