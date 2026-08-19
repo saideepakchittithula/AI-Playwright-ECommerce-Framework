@@ -1,0 +1,31 @@
+{
+  "name": "ai-playwright-ecommerce-framework",
+  "version": "1.0.0",
+  "description": "AI-assisted Playwright + TypeScript E-Commerce automation framework (SauceDemo)",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:regression": "playwright test --grep @regression",
+    "test:headed": "playwright test --headed",
+    "test:debug": "playwright test --debug",
+    "test:ai": "playwright test tests/ai",
+    "report": "playwright show-report",
+    "allure:generate": "allure generate allure-results --clean -o allure-report",
+    "allure:open": "allure open allure-report",
+    "lint": "eslint .",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.48.0",
+    "@types/node": "^22.7.0",
+    "@faker-js/faker": "^9.0.3",
+    "allure-commandline": "^2.30.0",
+    "allure-playwright": "^3.0.6",
+    "dotenv": "^16.4.5",
+    "eslint": "^9.12.0",
+    "typescript-eslint": "^8.8.0",
+    "prettier": "^3.3.3",
+    "typescript": "^5.6.2"
+  }
+}
